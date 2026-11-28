@@ -72,7 +72,7 @@ const process = [
 
 export default function ScholarshipPage() {
   return (
-    <main className="min-h-screen bg-[#f8f7f2] text-[#15251f]">
+    <main className="soft-page-gradient min-h-screen text-[#15251f]">
       {/* =========================================================
           HERO
       ========================================================= */}
@@ -219,7 +219,7 @@ export default function ScholarshipPage() {
       {/* =========================================================
           BENEFITS
       ========================================================= */}
-      <section className="bg-white py-24">
+      <section className="soft-page-gradient py-24">
         <div className="mx-auto site-container px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#a27e38]">
@@ -263,7 +263,7 @@ export default function ScholarshipPage() {
       {/* =========================================================
           ELIGIBILITY
       ========================================================= */}
-      <section id="eligibility" className="bg-[#f0eee6] py-24">
+      <section id="eligibility" className="soft-page-gradient py-24">
         <div className="mx-auto site-container px-5 sm:px-8 lg:px-10">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
@@ -326,18 +326,18 @@ export default function ScholarshipPage() {
       {/* =========================================================
           PROCESS
       ========================================================= */}
-      <section className="bg-[#0d3b2e] py-24">
+      <section className="soft-page-gradient py-24">
         <div className="mx-auto site-container px-5 sm:px-8 lg:px-10">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d8b766]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#a27e38]">
               Application Process
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold text-[#15251f] sm:text-4xl">
               কীভাবে আবেদন করবেন?
             </h2>
 
-            <p className="mt-5 text-sm leading-7 text-white/40">
+            <p className="mt-5 text-sm leading-7 text-[#15251f]/60">
               একটি সহজ ও কাঠামোবদ্ধ process-এর মাধ্যমে আবেদন সম্পন্ন করুন।
             </p>
           </div>
@@ -357,16 +357,16 @@ export default function ScholarshipPage() {
                   </div>
                 )}
 
-                <div className="h-full rounded-3xl border border-white/10 bg-white/[0.045] p-7 transition duration-300 hover:-translate-y-2 hover:bg-white/[0.07]">
-                  <span className="text-xs font-bold tracking-[0.2em] text-[#d8b766]">
+                <div className="h-full rounded-3xl border border-[#15251f]/10 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-md">
+                  <span className="text-xs font-bold tracking-[0.2em] text-[#a27e38]">
                     {item.number}
                   </span>
 
-                  <h3 className="mt-6 text-xl font-bold text-white">
+                  <h3 className="mt-6 text-xl font-bold text-[#15251f]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-white/45">
+                  <p className="mt-3 text-sm leading-7 text-[#15251f]/60">
                     {item.text}
                   </p>
                 </div>
@@ -384,7 +384,7 @@ export default function ScholarshipPage() {
       {/* =========================================================
           CTA
       ========================================================= */}
-      <section className="relative overflow-hidden bg-[#d8b766]">
+      <section className="soft-page-gradient relative overflow-hidden">
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-white/20 blur-3xl" />
 
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#0d3b2e]/10 blur-3xl" />
@@ -427,7 +427,7 @@ export default function ScholarshipPage() {
       {/* =========================================================
           FOOTER
       ========================================================= */}
-      <footer className="border-t border-[#15251f]/10 bg-[#f8f7f2]">
+      <footer className="soft-page-gradient border-t border-[#15251f]/10">
         <div className="mx-auto flex site-container flex-col gap-5 px-5 py-8 text-sm text-[#15251f]/45 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
           <div>
             <p className="font-bold text-[#15251f]">

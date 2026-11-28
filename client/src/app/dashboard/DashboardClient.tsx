@@ -54,7 +54,7 @@ const bodyFont = Hind_Siliguri({
 // ---------------------------------------------------------------------------
 
 const color = {
-  page: "#F4EFE1",
+  page: "linear-gradient(135deg, #fcfbf7 0%, #f5f8f4 52%, #edf5f1 100%)",
   surface: "#FFFDF7",
   ink: "#1C2620",
   inkSoft: "#5B6B60",
@@ -420,10 +420,9 @@ function DashboardHeader({
 
   return (
     <header
-      className="sticky top-0 z-30 border-b"
+      className="soft-page-gradient sticky top-0 z-30 border-b"
       style={{
-        background: color.primary,
-        borderColor: color.primaryDark,
+        borderColor: color.line,
       }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
@@ -439,11 +438,11 @@ function DashboardHeader({
           </div>
 
           <div className="leading-tight">
-            <p className="font-[family-name:var(--font-display)] text-sm text-white sm:text-base">
+            <p className="font-[family-name:var(--font-display)] text-sm text-[#1C2620] sm:text-base">
               খাজা মোজাম্মেল হক (রঃ) ফাউন্ডেশন
             </p>
 
-            <p className="hidden text-xs text-white/60 sm:block sm:text-sm">
+            <p className="hidden text-xs text-[#5B6B60] sm:block sm:text-sm">
               ভক্তবৃন্দের ড্যাশবোর্ড
             </p>
           </div>
@@ -457,7 +456,7 @@ function DashboardHeader({
                 setNotifOpen((value) => !value);
                 setMenuOpen(false);
               }}
-              className="relative flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full text-[#0F4A38] transition hover:bg-[#0F4A38]/8"
             >
               <FontAwesomeIcon
                 icon={faBell}
@@ -468,7 +467,7 @@ function DashboardHeader({
                 className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full ring-2"
                 style={{
                   background: color.brass,
-                  boxShadow: `0 0 0 2px ${color.primary}`,
+                  boxShadow: `0 0 0 2px ${color.surface}`,
                 }}
               />
             </button>
@@ -517,7 +516,7 @@ function DashboardHeader({
                 setMenuOpen((value) => !value);
                 setNotifOpen(false);
               }}
-              className="flex items-center gap-2 rounded-full border border-white/15 py-1 pl-1 pr-2.5 transition hover:bg-white/10"
+              className="flex items-center gap-2 rounded-full border border-[#0F4A38]/15 py-1 pl-1 pr-2.5 transition hover:bg-[#0F4A38]/8"
             >
               {photo ? (
                 <img
@@ -537,13 +536,13 @@ function DashboardHeader({
                 </span>
               )}
 
-              <span className="hidden text-xs font-semibold text-white sm:block sm:text-sm">
+              <span className="hidden text-xs font-semibold text-[#1C2620] sm:block sm:text-sm">
                 {user?.name ?? "লোড হচ্ছে..."}
               </span>
 
               <FontAwesomeIcon
                 icon={faChevronDown}
-                className="hidden text-[10px] text-white/60 sm:block sm:text-xs"
+                className="hidden text-[10px] text-[#5B6B60] sm:block sm:text-xs"
               />
             </button>
 

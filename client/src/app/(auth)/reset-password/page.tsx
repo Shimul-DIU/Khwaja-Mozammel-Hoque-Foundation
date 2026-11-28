@@ -33,7 +33,7 @@ function ResetPasswordForm() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f7f5ef] px-4 py-10">
+    <main className="soft-page-gradient flex min-h-screen items-center justify-center px-4 py-10">
       <section className="w-full max-w-md rounded-2xl bg-white p-7 shadow-[0_15px_50px_rgba(0,0,0,0.08)] sm:p-9">
         <h1 className="text-center text-2xl font-semibold text-gray-900">Set a new password</h1>
         <p className="mb-7 mt-2 text-center text-sm text-gray-500">Choose a new password for your account.</p>
@@ -57,5 +57,5 @@ function ResetPasswordForm() {
 }
 
 export default function ResetPasswordPage() {
-  return <Suspense fallback={<main className="flex min-h-screen items-center justify-center bg-[#f7f5ef] text-gray-500">Loading...</main>}><ResetPasswordForm /></Suspense>;
+  return <Suspense fallback={<main className="soft-page-gradient flex min-h-screen items-center justify-center text-gray-500">Loading...</main>}><ResetPasswordForm /></Suspense>;
 }

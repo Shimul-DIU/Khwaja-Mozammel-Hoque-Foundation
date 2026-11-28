@@ -58,7 +58,7 @@ const activities = [
 
 export default function AllActivities() {
   return (
-    <section className="bg-white py-16 md:py-20">
+    <section className="soft-page-gradient py-16 md:py-20">
       <div className="mx-auto site-container px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}

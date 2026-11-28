@@ -130,7 +130,7 @@ export default function PaymentSuccess({
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] px-4 py-8 font-sans selection:bg-emerald-100 sm:flex sm:items-center sm:justify-center">
+    <div className="soft-page-gradient min-h-screen px-4 py-8 font-sans selection:bg-emerald-100 sm:flex sm:items-center sm:justify-center">
       <div className="mx-auto w-full max-w-md rounded-3xl border border-[rgba(15,74,56,0.12)] bg-white p-5 text-center shadow-xl sm:p-8">
 
         {/* Success Icon */}

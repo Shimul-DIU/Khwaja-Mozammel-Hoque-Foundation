@@ -6,6 +6,7 @@
   --page-padding: 16px;
   --section-padding: 48px;
   --surface-radius: 16px;
+  --page-gradient: linear-gradient(135deg, #fcfbf7 0%, #f5f8f4 52%, #edf5f1 100%);
 }
 
 *,
@@ -20,7 +21,7 @@ body {
   min-width: 320px;
   margin: 0;
   padding: 0;
-  background-color: #ffffff;
+  background: var(--page-gradient);
 }
 
 body {
@@ -28,6 +29,10 @@ body {
   color: #15251f;
   font-family: var(--font-geist-sans), sans-serif;
   line-height: 1.5;
+}
+
+.soft-page-gradient {
+  background: var(--page-gradient);
 }
 
 main > section > .mx-auto,

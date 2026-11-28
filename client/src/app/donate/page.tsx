@@ -31,25 +31,8 @@ const donationFunds = [
 
 export default function DonatePage() {
   return (
-    <main className="bg-white text-[#15251f]">
-      <section
-        className="relative flex min-h-[340px] items-center justify-center overflow-hidden bg-cover bg-center px-5 py-20 text-center sm:min-h-[420px]"
-        style={{ backgroundImage: "url('/ouractivity.jpg')" }}
-      >
-        <div className="absolute inset-0 bg-[#062d22]/75" />
-        <div className="relative z-10 mx-auto max-w-3xl text-white">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#e7c879]">
-            খাজা মোজাম্মেল হক ফাউন্ডেশন
-          </p>
-          <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
-            চলুন একসাথে পরিবর্তন আনি
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">
-            আপনার অনুদান শিক্ষা, স্বাস্থ্যসেবা ও সমাজকল্যাণমূলক কাজে মানুষের
-            পাশে দাঁড়াতে সাহায্য করে।
-          </p>
-        </div>
-      </section>
+    <main className="soft-page-gradient text-[#15251f]">
+      
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto mb-10 max-w-2xl text-center">
@@ -100,7 +83,7 @@ export default function DonatePage() {
         </div>
       </section>
 
-      <section className="bg-[#f3f5ef] px-4 py-14 sm:px-6 sm:py-16">
+      <section className="soft-page-gradient px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 rounded-3xl bg-[#0d3b2e] px-6 py-10 text-center text-white sm:px-12 sm:py-12">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#e7c879]">
             <HeartHandshake size={28} aria-hidden="true" />

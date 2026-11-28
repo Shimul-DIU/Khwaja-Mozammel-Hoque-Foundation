@@ -134,13 +134,13 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f8f7f2] text-[#15251f]">
+    <main className="soft-page-gradient min-h-screen overflow-hidden text-[#15251f]">
 
       {/* =====================================================
           CONTACT FORM
       ===================================================== */}
 
-      <section id="contact-form" className="bg-[#f0eee6] py-24">
+      <section id="contact-form" className="soft-page-gradient py-24">
         <div className="mx-auto site-container px-5 sm:px-8 lg:px-10">
           <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
 

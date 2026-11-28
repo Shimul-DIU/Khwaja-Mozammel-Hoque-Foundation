@@ -467,13 +467,13 @@ export default function DonatePage() {
   // -------------------------------------------------------------------------
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF] pb-28 font-sans antialiased sm:pb-10">
+    <div className="soft-page-gradient min-h-screen pb-28 font-sans antialiased sm:pb-10">
 
       {/* ------------------------------------------------------------------ */}
       {/* Header */}
       {/* ------------------------------------------------------------------ */}
 
-      <header className="sticky top-0 z-30 border-b border-[#0A362A] bg-gradient-to-br from-[#0F4A38] to-[#0A362A] shadow-sm">
+      <header className="soft-page-gradient sticky top-0 z-30 border-b border-[#0A362A]/10 shadow-sm">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-6">
 
           <div className="flex items-center gap-3">
@@ -483,7 +483,7 @@ export default function DonatePage() {
               onClick={() =>
                 window.history.back()
               }
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0F4A38]/8 text-[#0F4A38] transition hover:bg-[#0F4A38]/15 active:scale-95"
             >
               <FontAwesomeIcon
                 icon={faArrowLeft}
@@ -492,11 +492,11 @@ export default function DonatePage() {
             </button>
 
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+              <h1 className="text-lg font-bold tracking-tight text-[#1A2E26] sm:text-xl">
                 দান করুন
               </h1>
 
-              <p className="text-sm text-emerald-100/80">
+              <p className="text-sm text-[#556B61]">
                 আপনার দান একটি সুন্দর ভবিষ্যৎ
                 গড়তে সহায়তা করবে
               </p>
@@ -504,7 +504,7 @@ export default function DonatePage() {
 
           </div>
 
-          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur-sm sm:flex">
+          <div className="hidden items-center gap-2 rounded-full border border-[#0F4A38]/10 bg-white/70 px-3.5 py-1.5 text-sm font-semibold text-[#1A2E26] backdrop-blur-sm sm:flex">
 
             <FontAwesomeIcon
               icon={faHeart}

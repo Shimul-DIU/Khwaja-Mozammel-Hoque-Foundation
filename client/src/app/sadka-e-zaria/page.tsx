@@ -102,7 +102,7 @@ const galleryImages = [
 
 export default function SadkaEZariaPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f8f7f2] text-[#15251f]">
+    <main className="soft-page-gradient min-h-screen overflow-hidden text-[#15251f]">
       {/* =========================================================
           ABOUT SECTION
       ========================================================= */}
@@ -180,7 +180,7 @@ export default function SadkaEZariaPage() {
       {/* =========================================================
           HOW IT WORKS
       ========================================================= */}
-      <section className="relative overflow-hidden bg-[#0d3b2e]">
+      <section className="soft-page-gradient relative overflow-hidden">
         {/* Decorative circles */}
         <div className="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-[#d8b766]/5 blur-3xl" />
         <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#4c9b79]/10 blur-3xl" />
@@ -188,17 +188,17 @@ export default function SadkaEZariaPage() {
         <div className="relative mx-auto site-container px-5 py-24 sm:px-8 lg:px-10">
           {/* Heading */}
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d8b766]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#a27e38]">
               Our Approach
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-[#15251f] sm:text-4xl">
               কীভাবে একটি সহায়তা
               <br />
               স্বনির্ভরতার পথ তৈরি করে?
             </h2>
 
-            <p className="mt-5 text-sm leading-7 text-white/45">
+            <p className="mt-5 text-sm leading-7 text-[#15251f]/60">
               প্রয়োজন চিহ্নিত করা থেকে শুরু করে দীর্ঘমেয়াদি স্বনির্ভরতা
               পর্যন্ত প্রতিটি ধাপে একটি পরিকল্পিত মানবিক উদ্যোগ।
             </p>
@@ -242,22 +242,22 @@ export default function SadkaEZariaPage() {
                   </div>
                 )}
 
-                <div className="h-full rounded-3xl border border-white/10 bg-white/[0.045] p-7 transition duration-300 hover:-translate-y-2 hover:border-[#d8b766]/20 hover:bg-white/[0.07]">
-                  <span className="text-xs font-bold tracking-[0.2em] text-[#d8b766]">
+                <div className="h-full rounded-3xl border border-[#15251f]/10 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#d8b766]/40 hover:shadow-md">
+                  <span className="text-xs font-bold tracking-[0.2em] text-[#a27e38]">
                     {item.number}
                   </span>
 
-                  <h3 className="mt-6 text-xl font-bold text-white">
+                  <h3 className="mt-6 text-xl font-bold text-[#15251f]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-white/45">
+                  <p className="mt-3 text-sm leading-7 text-[#15251f]/60">
                     {item.text}
                   </p>
 
-                  <div className="mt-7 h-px bg-white/10" />
+                  <div className="mt-7 h-px bg-[#15251f]/10" />
 
-                  <div className="mt-5 text-[10px] uppercase tracking-[0.2em] text-white/25">
+                  <div className="mt-5 text-[10px] uppercase tracking-[0.2em] text-[#15251f]/40">
                     Sadka-E-Zaria
                   </div>
                 </div>
@@ -411,7 +411,7 @@ export default function SadkaEZariaPage() {
       ========================================================= */}
       <section
         id="gallery"
-        className="bg-[#f0eee6] py-24"
+        className="soft-page-gradient py-24"
       >
         <div className="mx-auto site-container px-5 sm:px-8 lg:px-10">
           {/* Heading */}
@@ -548,7 +548,7 @@ export default function SadkaEZariaPage() {
       {/* =========================================================
           FINAL CTA
       ========================================================= */}
-      <section className="relative overflow-hidden bg-[#d8b766]">
+      <section className="soft-page-gradient relative overflow-hidden">
         {/* Decorative glow */}
         <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-white/20 blur-3xl" />
 
@@ -583,7 +583,7 @@ export default function SadkaEZariaPage() {
       {/* =========================================================
           FOOTER
       ========================================================= */}
-      <footer className="border-t border-[#15251f]/10 bg-[#f8f7f2]">
+      <footer className="soft-page-gradient border-t border-[#15251f]/10">
         <div className="mx-auto flex site-container flex-col gap-5 px-5 py-8 text-sm text-[#15251f]/40 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
           <div>
             <p className="font-bold text-[#15251f]">

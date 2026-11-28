@@ -340,7 +340,7 @@ export default function CoordinatorDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
+    <div className="soft-page-gradient min-h-screen text-gray-900">
 
       {/* ==================================================
           MOBILE OVERLAY

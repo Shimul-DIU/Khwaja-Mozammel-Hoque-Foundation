@@ -134,11 +134,9 @@ export default function Navbar() {
   const [accountOpen, setAccountOpen] = useState(false);
 
   const accountRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const pathname = usePathname();
-  if (pathname.startsWith("/khadem/dashboard") || pathname.startsWith("/coordinator/dashboard") || pathname.startsWith("/admin")) {
-    return null;
-  }
   const router = useRouter();
 
   /* Close menus on route change */
@@ -157,6 +155,14 @@ export default function Navbar() {
     };
   }, [open]);
 
+  /* Focus search input when search bar opens */
+  useEffect(() => {
+    if (searchOpen) {
+      const t = setTimeout(() => searchInputRef.current?.focus(), 150);
+      return () => clearTimeout(t);
+    }
+  }, [searchOpen]);
+
   /* Close account dropdown on outside click */
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -174,16 +180,28 @@ export default function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  /* Close account dropdown on Escape */
+  /* Close account dropdown & search on Escape */
   useEffect(() => {
     function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") setAccountOpen(false);
+      if (e.key === "Escape") {
+        setAccountOpen(false);
+        setSearchOpen(false);
+      }
     }
 
     document.addEventListener("keydown", handleEsc);
 
     return () => document.removeEventListener("keydown", handleEsc);
   }, []);
+
+  /* Hide navbar on dashboards (must be AFTER all hooks) */
+  if (
+    pathname.startsWith("/khadem/dashboard") ||
+    pathname.startsWith("/coordinator/dashboard") ||
+    pathname.startsWith("/admin")
+  ) {
+    return null;
+  }
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -201,7 +219,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-[0_6px_25px_rgba(0,0,0,0.08)]">
+    <header className="soft-page-gradient sticky top-0 z-50 w-full shadow-[0_6px_25px_rgba(0,0,0,0.08)]">
 
       {/* =====================================================
           MAIN NAVBAR
@@ -213,7 +231,7 @@ export default function Navbar() {
           {/* =================================================
               MAIN ROW
           ================================================= */}
-          <div className="flex h-[78px] items-center justify-between gap-4">
+          <div className="flex h-[60px] items-center justify-between gap-4">
 
             {/* =================================================
                 LOGO
@@ -221,52 +239,34 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="group flex shrink-0 items-center gap-3"
+              className="group flex shrink-0 items-center gap-2.5"
             >
-              <div className="relative flex h-12 w-12 md:h-14 md:w-14 items-center justify-center">
-                <div className="absolute inset-0 rounded-2xl border border-[#d8b766]/20 bg-[#d8b766]/5 transition-all duration-300 group-hover:scale-105 group-hover:border-[#d8b766]/40 group-hover:bg-[#d8b766]/10" />
+              <div className="relative flex h-10 w-10 items-center justify-center">
+                <div className="absolute inset-0 rounded-xl border border-[#d8b766]/20 bg-[#d8b766]/5 transition-all duration-300 group-hover:scale-105 group-hover:border-[#d8b766]/40 group-hover:bg-[#d8b766]/10" />
 
                 <img
                   src="/logo.png"
                   alt="KMRF Logo"
-                  className="relative z-10 h-12 w-auto object-contain"
+                  className="relative z-10 h-9 w-auto object-contain"
                 />
               </div>
 
               <div className="hidden sm:block">
-                <p className="text-xl roboto-slab font-bold tracking-tight text-black">
+                <p className="text-lg leading-tight roboto-slab font-bold tracking-tight text-black">
                   KMRF
                 </p>
 
-                <p className="mt-0.5 max-w-[220px] text-[10px] font-medium uppercase tracking-[0.12em] text-black/50">
-                  Khwaja Mozammel Relief Foundation
+                <p className="max-w-[220px] text-[9px] font-medium uppercase leading-tight tracking-[0.12em] text-black">
+                 Khwaja Mozammel Hoque (R:)
+Foundation
                 </p>
               </div>
             </Link>
 
             {/* =================================================
-                DESKTOP SEARCH
-            ================================================= */}
-            <form
-              onSubmit={handleSearch}
-              className="relative hidden max-w-[280px] flex-1 md:block"
-            >
-              <SearchIcon className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/40" />
-
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search..."
-                aria-label="Search"
-                className="h-11 w-full rounded-full border border-black/10 bg-[#f7f7f5] pl-10 pr-4 text-[15px] text-black outline-none transition-all placeholder:text-black/40 hover:border-black/15 hover:bg-white focus:border-[#d8b766]/70 focus:bg-white focus:ring-4 focus:ring-[#d8b766]/10"
-              />
-            </form>
-
-            {/* =================================================
                 DESKTOP NAV
             ================================================= */}
-            <nav className="hidden items-center gap-1.5 lg:flex">
+            <nav className="hidden items-center gap-1 lg:flex">
               {links.map((item) => {
                 const isActive =
                   pathname === item.href ||
@@ -276,10 +276,7 @@ export default function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`group relative rounded-xl px-4 py-3 text-[15px] font-semibold transition-all duration-300 ${isActive
-                      ? "text-black"
-                      : "text-black hover:text-black"
-                      }`}
+                    className="group relative rounded-xl px-3.5 py-2 text-[14px] font-semibold text-black transition-all duration-300"
                   >
                     {/* Active / hover background */}
                     <span
@@ -293,7 +290,7 @@ export default function Navbar() {
                       {item.label}
                     </span>
 
-                    {/* Gold active line */}
+                    {/* Active line */}
                     <span
                       className={`absolute bottom-0 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-blue-700 transition-all duration-300 ${isActive
                         ? "w-8 opacity-100"
@@ -310,17 +307,18 @@ export default function Navbar() {
             ================================================= */}
             <div className="flex items-center gap-2">
 
+              {/* Language */}
               <div
                 role="group"
                 aria-label="language selection"
-                className="inline-flex items-center gap-1 rounded-xl border border-black/10 bg-[#f7f7f5] p-1"
+                className="inline-flex items-center gap-1 rounded-xl border border-black/10 bg-[#f7f7f5] p-0.5"
               >
                 <button
                   type="button"
                   aria-label="বাংলা"
                   aria-pressed={language === "bn"}
                   onClick={() => setLanguage("bn")}
-                  className={`min-w-9 rounded-lg px-2 py-1.5 text-xs font-bold transition ${
+                  className={`min-w-8 rounded-lg px-2 py-1 text-xs font-bold transition ${
                     language === "bn"
                       ? "bg-[#0d3b2e] text-white shadow-sm"
                       : "text-black/60 hover:bg-black/[0.05]"
@@ -333,7 +331,7 @@ export default function Navbar() {
                   aria-label="English"
                   aria-pressed={language === "en"}
                   onClick={() => setLanguage("en")}
-                  className={`min-w-9 rounded-lg px-2 py-1.5 text-xs font-bold transition ${
+                  className={`min-w-8 rounded-lg px-2 py-1 text-xs font-bold transition ${
                     language === "en"
                       ? "bg-[#0d3b2e] text-white shadow-sm"
                       : "text-black/60 hover:bg-black/[0.05]"
@@ -343,31 +341,28 @@ export default function Navbar() {
                 </button>
               </div>
 
-              {/* Mobile Search */}
+              {/* Search icon (rounded) — click করলে নিচে full search bar খুলবে */}
               <button
                 type="button"
-                onClick={() =>
-                  setSearchOpen((prev) => !prev)
-                }
-                aria-label={
-                  searchOpen
-                    ? "Close search"
-                    : "Open search"
-                }
+                onClick={() => setSearchOpen((prev) => !prev)}
+                aria-label={searchOpen ? "Close search" : "Open search"}
                 aria-expanded={searchOpen}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/5 text-black transition-all hover:border-black/10 hover:bg-black/[0.04] md:hidden"
+                className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${searchOpen
+                  ? "border-[#d8b766]/50 bg-[#d8b766]/15 text-[#0d3b2e]"
+                  : "border-black/10 bg-[#f7f7f5] text-black hover:border-[#d8b766]/50 hover:bg-[#d8b766]/10"
+                  }`}
               >
                 {searchOpen ? (
-                  <CloseIcon className="h-5 w-5" />
+                  <CloseIcon className="h-[18px] w-[18px]" />
                 ) : (
-                  <SearchIcon className="h-5 w-5" />
+                  <SearchIcon className="h-[18px] w-[18px]" />
                 )}
               </button>
 
               {/* Donate */}
               <Link
                 href="/donate"
-                className="group relative hidden items-center justify-center overflow-hidden rounded-xl bg-[#008E48] px-4 py-2 text-[15px] font-bold text-white shadow-[0_8px_20px_rgba(0,142,72,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#006648] hover:shadow-[0_10px_24px_rgba(0,102,72,0.25)] sm:flex"
+                className="group relative hidden items-center justify-center overflow-hidden rounded-xl bg-[#008E48] px-4 py-1.5 text-[14px] font-bold text-white shadow-[0_8px_20px_rgba(0,142,72,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#006648] hover:shadow-[0_10px_24px_rgba(0,102,72,0.25)] sm:flex"
               >
                 <span className="absolute inset-y-0 left-[-80%] w-[50%] rotate-12 bg-white/20 blur-sm transition-all duration-700 group-hover:left-[140%]" />
 
@@ -384,14 +379,14 @@ export default function Navbar() {
                   aria-label="Account"
                   aria-haspopup="true"
                   aria-expanded={accountOpen}
-                  className={`group flex h-10 items-center justify-center gap-1 rounded-xl border px-2.5 text-black transition-all duration-300 ${accountOpen
+                  className={`group flex h-9 items-center justify-center gap-1 rounded-xl border px-2.5 text-black transition-all duration-300 ${accountOpen
                     ? "border-[#d8b766]/50 bg-[#d8b766]/10 text-[#0d3b2e]"
                     : "border-black/10 bg-[#F8DE9E] hover:border-[#d8b766]/50 hover:bg-[#d8b766]/10 hover:text-[#0d3b2e]"
                     }`}
                 >
                   <FontAwesomeIcon
                     icon={faUser}
-                    className="text-[15px] transition-transform duration-300 group-hover:scale-110"
+                    className="text-[14px] transition-transform duration-300 group-hover:scale-110"
                   />
                   <ChevronDownIcon
                     className={`h-3.5 w-3.5 transition-transform duration-300 ${accountOpen ? "rotate-180" : ""
@@ -406,12 +401,6 @@ export default function Navbar() {
                     : "pointer-events-none scale-95 opacity-0"
                     }`}
                 >
-                  {/* <div className="border-b border-black/5 px-4 py-2.5">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-black/40">
-                      Login As
-                    </p>
-                  </div> */}
-
                   <ul className="py-1.5">
                     {roles.map((role) => (
                       <li key={role.key}>
@@ -431,14 +420,10 @@ export default function Navbar() {
               {/* Mobile Menu */}
               <button
                 type="button"
-                onClick={() =>
-                  setOpen((prev) => !prev)
-                }
-                aria-label={
-                  open ? "Close menu" : "Open menu"
-                }
+                onClick={() => setOpen((prev) => !prev)}
+                aria-label={open ? "Close menu" : "Open menu"}
                 aria-expanded={open}
-                className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-300 lg:hidden ${open
+                className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-all duration-300 lg:hidden ${open
                   ? "border-[#d8b766]/40 bg-[#d8b766]/10 text-black"
                   : "border-black/10 bg-white text-black hover:bg-black/[0.04]"
                   }`}
@@ -453,28 +438,26 @@ export default function Navbar() {
           </div>
 
           {/* =================================================
-              MOBILE SEARCH
+              FULL WIDTH SEARCH BAR (সব স্ক্রিনে)
           ================================================= */}
           <div
-            className={`overflow-hidden transition-all duration-300 md:hidden ${searchOpen
-              ? "max-h-24 pb-4 opacity-100"
-              : "max-h-0 opacity-0"
+            className={`overflow-hidden transition-all duration-300 ${searchOpen
+              ? "max-h-24 border-t border-black/10 py-3 opacity-100"
+              : "max-h-0 py-0 opacity-0"
               }`}
           >
-            <form
-              onSubmit={handleSearch}
-              className="relative"
-            >
+            <form onSubmit={handleSearch} className="relative">
               <SearchIcon className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/40" />
 
               <input
+                ref={searchInputRef}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search..."
                 aria-label="Search"
-                autoFocus={searchOpen}
-                className="h-11 w-full rounded-2xl border border-black/10 bg-[#f7f7f5] pl-10 pr-4 text-[15px] text-black outline-none placeholder:text-black/40 focus:border-[#d8b766]/70 focus:bg-white focus:ring-4 focus:ring-[#d8b766]/10"
+                tabIndex={searchOpen ? 0 : -1}
+                className="h-11 w-full rounded-full border border-black/10 bg-[#f7f7f5] pl-11 pr-4 text-[15px] text-black outline-none transition-all placeholder:text-black/40 hover:border-black/15 hover:bg-white focus:border-[#d8b766]/70 focus:bg-white focus:ring-4 focus:ring-[#d8b766]/10"
               />
             </form>
           </div>
@@ -500,7 +483,7 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`group flex items-center justify-between rounded-2xl px-4 py-3.5 transition-all duration-300 ${isActive
+                    className={`group flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 ${isActive
                       ? "bg-[#0d3b2e] text-white"
                       : "text-black hover:bg-black/[0.04]"
                       }`}

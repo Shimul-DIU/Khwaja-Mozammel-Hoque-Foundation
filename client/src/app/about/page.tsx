@@ -34,8 +34,8 @@ const team = [
 
 export default function AboutPage() {
   return (
-    <main className="bg-white text-gray-800">
-      <section className="bg-gradient-to-b from-emerald-50 to-white py-20">
+    <main className="soft-page-gradient text-gray-800">
+      <section className="soft-page-gradient py-20">
         <div className="mx-auto max-w-5xl px-4 text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-600">
             আমাদের সম্পর্কে
@@ -71,7 +71,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-gray-50 py-16">
+      <section className="soft-page-gradient py-16">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className="mb-6 text-center text-3xl font-bold">আমাদের গল্প</h2>
           <div className="space-y-4 leading-relaxed text-gray-600">
@@ -99,7 +99,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-emerald-50 py-16">
+      <section className="soft-page-gradient py-16">
         <div className="mx-auto max-w-5xl px-4">
           <h2 className="mb-10 text-center text-3xl font-bold">
             আমাদের মূল্যবোধ
@@ -139,10 +139,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-emerald-700 py-16 text-center text-white">
+      <section className="soft-page-gradient py-16 text-center">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="text-3xl font-bold">আমাদের পাশে দাঁড়ান</h2>
-          <p className="mt-3 text-emerald-100">
+          <p className="mt-3 text-gray-600">
             আপনার একটি ছোট অনুদানও কারও জীবন বদলে দিতে পারে।
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -154,7 +154,7 @@ export default function AboutPage() {
             </Link>
             <Link
               href="/scholarship"
-              className="rounded-lg border border-white px-6 py-3 font-semibold transition hover:bg-emerald-600"
+              className="rounded-lg border border-emerald-700/30 px-6 py-3 font-semibold text-emerald-800 transition hover:bg-emerald-50"
             >
               বৃত্তির জন্য আবেদন
             </Link>

@@ -1920,7 +1920,7 @@ export default function KmrfAdminDashboard() {
   /* ---------------------------------------------------------------------- */
 
   return (
-    <div className="flex min-h-screen bg-stone-50 font-sans text-stone-900">
+    <div className="soft-page-gradient flex min-h-screen font-sans text-stone-900">
       {/* Sidebar */}
 
       <aside
@@ -2021,7 +2021,7 @@ export default function KmrfAdminDashboard() {
       <div className="flex-1">
         {/* Header */}
 
-        <header className="flex items-center justify-between border-b border-stone-200 bg-white px-5 py-4">
+        <header className="soft-page-gradient flex items-center justify-between border-b border-stone-200 px-5 py-4">
           <div className="flex items-center gap-3">
             <button
               type="button"

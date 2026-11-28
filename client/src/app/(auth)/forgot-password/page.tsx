@@ -29,7 +29,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f7f5ef] px-4 py-10">
+    <main className="soft-page-gradient flex min-h-screen items-center justify-center px-4 py-10">
       <section className="w-full max-w-md rounded-2xl bg-white p-7 shadow-[0_15px_50px_rgba(0,0,0,0.08)] sm:p-9">
         <div className="mb-7 text-center">
           <Image src="/logo.png" alt="KMRF Logo" width={72} height={72} className="mx-auto" />

@@ -178,7 +178,7 @@ export default function KhademDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="soft-page-gradient min-h-screen">
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -273,7 +273,7 @@ export default function KhademDashboard() {
       <div className=" lg:ml-72">
         {/* Navbar */}
 
-        <header className="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
+        <header className="soft-page-gradient flex h-20 items-center justify-between border-b border-slate-200 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
