@@ -26,6 +26,10 @@ const links: NavItem[] = [
     label: "Health Support",
   },
   {
+    href: "/blog",
+    label: "Blog",
+  },
+  {
     href: "/contact",
     label: "Contact",
   },
