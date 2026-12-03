@@ -37,14 +37,14 @@ export default async function PostPage({
     .slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-[#1A1714] text-[#F3EDE4]">
+    <main className="soft-page-gradient min-h-screen text-[#15251f]">
       <article className="mx-auto max-w-3xl px-6 pb-16 pt-20">
-        <Link href="/blog" className="text-sm text-[#C9A24B] hover:underline">
+        <Link href="/blog" className="text-sm text-[#a27e38] hover:underline">
           ← Back to blog
         </Link>
 
-        <div className="mt-8 flex items-center gap-3 text-xs text-white/50">
-          <span className="rounded-full border border-[#C9A24B]/40 px-3 py-1 text-[#C9A24B]">
+        <div className="mt-8 flex items-center gap-3 text-xs text-[#15251f]/50">
+          <span className="rounded-full border border-[#a27e38]/40 px-3 py-1 text-[#a27e38]">
             {post.category}
           </span>
           <time>{formatDate(post.date)}</time>
@@ -63,7 +63,7 @@ export default async function PostPage({
           className="mb-10 w-full rounded-2xl object-cover"
         />
 
-        <div className="space-y-6 text-lg leading-relaxed text-white/80">
+        <div className="space-y-6 text-lg leading-relaxed text-[#15251f]/80">
           {post.content.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
@@ -71,7 +71,7 @@ export default async function PostPage({
       </article>
 
       {related.length > 0 && (
-        <section className="mx-auto max-w-6xl px-6 pb-24">
+        <section className="mx-auto site-container px-6 pb-24">
           <h2 className="mb-6 text-xl font-semibold">More in {post.category}</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
