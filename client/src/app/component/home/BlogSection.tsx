@@ -5,11 +5,11 @@ import { posts } from "@/lib/posts";
 
 const latestPosts = [...posts]
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-  .slice(0, 3);
+  .slice(0, 6);
 
 export default function HomeBlogSection() {
   return (
-    <section className="soft-page-gradient py-16 md:py-20">
+    <section className="soft-page-gradient ">
       <div className="mx-auto site-container px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>

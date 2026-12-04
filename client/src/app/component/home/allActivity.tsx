@@ -51,7 +51,7 @@ const activities = [
     title: "শীতবস্ত্র বিতরণ",
     description:
       "শীতকালে অসহায় ও দরিদ্র মানুষের মাঝে শীতবস্ত্র বিতরণের মাধ্যমে তাদের কষ্ট লাঘব করা।",
-    image: "/images/activities/winter.jpg",
+    image: "/cloath distribution.jpg",
     category: "মানবিক কার্যক্রম",
   },
 ];
@@ -60,21 +60,29 @@ export default function AllActivities() {
   return (
     <section className="soft-page-gradient py-16 md:py-20">
       <div className="mx-auto site-container px-4 sm:px-6 lg:px-8">
-
         {/* Section Header */}
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          {/* <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-green-700">
-            KMRF Activities
-          </span> */}
+        <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            {/* <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-green-700">
+              KMRF Activities
+            </span> */}
 
-          <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-            আমাদের সকল কার্যক্রম
-          </h2>
+            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              আমাদের সকল কার্যক্রম
+            </h2>
 
-          {/* <p className="mt-4 text-base leading-7 text-gray-600">
-            মানুষের কল্যাণ ও সমাজের উন্নয়নে আমরা বিভিন্ন মানবিক,
-            সামাজিক ও সেবামূলক কার্যক্রম পরিচালনা করে থাকি।
-          </p> */}
+            {/* <p className="mt-4 text-base leading-7 text-gray-600">
+              মানুষের কল্যাণ ও সমাজের উন্নয়নে আমরা বিভিন্ন মানবিক,
+              সামাজিক ও সেবামূলক কার্যক্রম পরিচালনা করে থাকি।
+            </p> */}
+          </div>
+          <Link
+            href="/activities"
+            className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-green-700 transition hover:gap-3"
+          >
+            সকল কার্যক্রম দেখুন
+            <ArrowRight size={17} />
+          </Link>
         </div>
 
         {/* Activities Grid */}
@@ -94,9 +102,9 @@ export default function AllActivities() {
                 />
 
                 {/* Category */}
-                <div className="absolute left-4 top-4 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-green-700 shadow">
+                {/* <div className="absolute left-4 top-4 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-green-700 shadow">
                   {activity.category}
-                </div>
+                </div> */}
               </div>
 
               {/* Content */}
@@ -119,17 +127,6 @@ export default function AllActivities() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* View All Button */}
-        <div className="mt-12 text-center">
-          <Link
-            href="/activities"
-            className="inline-flex items-center gap-2 rounded-full bg-green-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-green-800"
-          >
-            সকল কার্যক্রম দেখুন
-            <ArrowRight size={18} />
-          </Link>
         </div>
       </div>
     </section>
